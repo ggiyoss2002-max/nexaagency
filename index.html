@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXA — ИИ-продакшн рекламы без съёмок</title>
+  <meta name="description" content="Рекламные креативы, баннеры, посты, сторис, Reels и ИИ-аватары для брендов — без фотографа, студии и актёров. Первые варианты через 48 часов.">
+  <meta name="theme-color" content="#08080A">
+  <link rel="icon" type="image/png" href="brand/favicon-x.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Фон сайта: волнующаяся поверхность из точек в цвете палитры (рисует script.js) -->
+  <canvas class="bg-dots" id="bgDots" aria-hidden="true"></canvas>
+  <!-- Мягкое лаймовое пятно света, которое следует за курсором (Spotlight cursor). Двигает script.js -->
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержанию</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="NEXA — на главную" data-i18n-attr="aria-label:logo.home">
+        
+        <img class="logo__img" src="brand/nexa-logo.png" alt="NEXA" width="480" height="136">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
+        <a href="#works" data-i18n="nav.works">Работы</a>
+        <a href="#services" data-i18n="nav.services">Услуги</a>
+        <a href="#process" data-i18n="nav.process">Как работаем</a>
+        <a class="btn btn--primary nav__cta-mobile" href="#contact" data-i18n="cta">Обсудить проект</a>
+      </nav>
+
+      <div class="lang" role="group" aria-label="Язык" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="ru" aria-label="Русский" title="Русский" data-i18n-attr="aria-label:lang.ru; title:lang.ru"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg></button><button type="button" data-lang="uz" aria-label="O'zbekcha" title="O'zbekcha" data-i18n-attr="aria-label:lang.uz; title:lang.uz"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1eb53a"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#0099b5"/><rect y="6.4" width="30" height=".55" fill="#ce1126"/><rect y="12.95" width="30" height=".55" fill="#ce1126"/><circle cx="5" cy="3.35" r="2.3" fill="#fff"/><circle cx="5.9" cy="3.35" r="2.05" fill="#0099b5"/><g fill="#fff"><circle cx="11.9" cy="1.6" r=".42"/><circle cx="13.6" cy="1.6" r=".42"/><circle cx="15.3" cy="1.6" r=".42"/><circle cx="10.2" cy="3.3" r=".42"/><circle cx="11.9" cy="3.3" r=".42"/><circle cx="13.6" cy="3.3" r=".42"/><circle cx="15.3" cy="3.3" r=".42"/><circle cx="8.5" cy="5" r=".42"/><circle cx="10.2" cy="5" r=".42"/><circle cx="11.9" cy="5" r=".42"/><circle cx="13.6" cy="5" r=".42"/><circle cx="15.3" cy="5" r=".42"/></g></svg></button>
+      </div>
+
+      <a class="btn btn--primary btn--sm header__cta" href="#contact"><span data-i18n="cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
+      <button class="burger" id="burger" aria-label="Открыть меню" data-i18n-attr="aria-label:menu.open" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <!-- Кристалл, который «заряжается» лаймом, когда ведёшь мышью вправо.
+           Кадры берутся из Assets/Главный экран/Frames (их делает update-works.bat из видео в этой папке). -->
+      <div class="hero__scene" aria-hidden="true"><canvas id="heroScene"></canvas></div>
+      <p class="hero__hint" aria-hidden="true"><span data-i18n="hero.hint">Проведите мышью</span> <i>→</i></p>
+      <div class="container hero__inner">
+        <div class="hero__text">
+
+          <h1 class="hero__title reveal" data-i18n-html="hero.title">
+            <span class="line">Реклама</span>
+            <span class="line">без</span>
+            <span class="line grad-text">съёмок</span>
+          </h1>
+
+          <div class="tape reveal" aria-hidden="true"><span data-i18n="hero.tape">Сделано ИИ ✦ Доведено руками ✦ Продаёт</span></div>
+
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary btn--lg" href="#contact"><span data-i18n="cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost btn--lg" href="#works" data-i18n="hero.works">Смотреть работы</a>
+          </div>
+
+          <ul class="hero__stats reveal">
+            <li><b data-i18n="hero.stat1.num">48 ч</b><span data-i18n="hero.stat1">первые варианты</span></li>
+            <li><b>0</b><span data-i18n="hero.stat2">съёмочных дней</span></li>
+            <li><b>×10</b><span data-i18n="hero.stat3">вариантов для A/B-тестов</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <!-- Если в Assets/Клиенты есть логотипы — здесь вместо ниш автоматически поедут они -->
+    <section class="marquee" id="marquee" aria-label="Ниши, с которыми работаем" data-i18n-attr="aria-label:marquee.niches">
+      <div class="marquee__track" id="marqueeTrack">
+        <ul class="marquee__list">
+          <li data-i18n="niche.1">Рестораны и доставка</li><li data-i18n="niche.2">Fashion</li><li data-i18n="niche.3">Beauty</li><li data-i18n="niche.4">Недвижимость</li><li data-i18n="niche.5">Авто</li><li data-i18n="niche.6">E-commerce</li><li data-i18n="niche.7">Эксперты и курсы</li><li data-i18n="niche.8">Кофейни</li><li data-i18n="niche.9">Клиники</li><li data-i18n="niche.10">Маркетплейсы</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li data-i18n="niche.1">Рестораны и доставка</li><li data-i18n="niche.2">Fashion</li><li data-i18n="niche.3">Beauty</li><li data-i18n="niche.4">Недвижимость</li><li data-i18n="niche.5">Авто</li><li data-i18n="niche.6">E-commerce</li><li data-i18n="niche.7">Эксперты и курсы</li><li data-i18n="niche.8">Кофейни</li><li data-i18n="niche.9">Клиники</li><li data-i18n="niche.10">Маркетплейсы</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WORKS ============
+         Работы подгружаются автоматически из папок Assets/<Категория>/.
+         Порядок карточек — по имени файла (можно начинать имена с 01_, 02_ …).
+         После добавления файлов дважды кликните update-works.bat (перед загрузкой на хостинг).
+         Если папки пусты — показываются примеры-заглушки из <template id="phTemplate">.
+    -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow" data-i18n="works.eyebrow">Портфолио</p>
+            <h2 class="h2" data-i18n="works.title">Работы</h2>
+          </div>
+          <nav class="tabs" id="railNav" aria-label="Категории работ" data-i18n-attr="aria-label:works.tabs"></nav>
+        </div>
+      </div>
+      <div id="rails"></div>
+      <p class="works__hint container" id="worksHint" hidden data-i18n-html="works.hint">Добавьте свои работы в папку <b>Assets</b> — они появятся здесь автоматически. Пока показаны примеры.</p>
+    </section>
+
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow" data-i18n="services.eyebrow">Услуги</p>
+            <h2 class="h2" data-i18n-html="services.title">Весь визуал бренда —<br>в одном месте</h2>
+          </div>
+        </div>
+
+        <div class="services">
+
+          <article class="service service--accent reveal">
+            <span class="icon-clay service__icon" aria-hidden="true"><img data-icon="avatar" src="icons/clay/lynx/avatar.png" alt=""></span>
+            <span class="service__tag" data-i18n="svc.avatar.tag">Хит · без камеры</span>
+            <h3 data-i18n="svc.avatar.title">ИИ-аватары</h3>
+            <p data-i18n="svc.avatar.text">Цифровой ведущий бренда или ваш двойник: говорит любым текстом на нужном языке. Новые видео — без камеры и студии.</p>
+          </article>
+
+          <article class="service reveal">
+            <span class="icon-clay service__icon" aria-hidden="true"><img data-icon="ads" src="icons/clay/lynx/ads.png" alt=""></span>
+            <h3 data-i18n="svc.ads.title">Рекламные креативы</h3>
+            <p data-i18n="svc.ads.text">Статика и видео для таргета в Instagram, Facebook и TikTok. Сразу пачка вариантов для A/B-тестов.</p>
+          </article>
+
+          <article class="service reveal">
+            <span class="icon-clay service__icon" aria-hidden="true"><img data-icon="banner" src="icons/clay/lynx/banner.png" alt=""></span>
+            <h3 data-i18n="svc.banner.title">Баннеры и кей-визуалы</h3>
+            <p data-i18n="svc.banner.text">Главная картинка кампании и все адаптации: сайт, наружка, маркетплейсы, приложение.</p>
+          </article>
+
+          <article class="service reveal">
+            <span class="icon-clay service__icon" aria-hidden="true"><img data-icon="video" src="icons/clay/lynx/video.png" alt=""></span>
+            <h3 data-i18n="svc.video.title">ИИ-ролики и моушен</h3>
+            <p data-i18n="svc.video.text">Reels и рекламные видео: ИИ-генерация, анимация продукта, титры, музыка и монтаж под тренды.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="section compare" id="compare">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow" data-i18n="compare.eyebrow">Зачем это вам</p>
+          <h2 class="h2" data-i18n-html="compare.title">Съёмка — это долго и дорого.<br><span class="grad-text">ИИ — нет.</span></h2>
+        </div>
+
+        <div class="compare__grid">
+          <div class="compare__col compare__col--old reveal">
+            <span class="icon-clay compare__icon" aria-hidden="true"><img src="icons/clay/neutral/camera.png" alt=""></span>
+            <h3 data-i18n="compare.old.title">Обычный продакшн</h3>
+            <ul>
+              <li data-i18n="compare.old.1">Студия, свет, фотограф, визажист</li>
+              <li data-i18n="compare.old.2">Модели и актёры — кастинг и гонорары</li>
+              <li data-i18n="compare.old.3">2–4 недели от брифа до результата</li>
+              <li data-i18n="compare.old.4">Пересъёмка = новый бюджет</li>
+              <li data-i18n="compare.old.5">1–2 образа на всю кампанию</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--new reveal">
+            <span class="icon-clay compare__icon" aria-hidden="true"><img data-icon="ai" src="icons/clay/lynx/ai.png" alt=""></span>
+            <h3 data-i18n="compare.new.title">С NEXA</h3>
+            <ul>
+              <li data-i18n="compare.new.1">Ничего арендовать не нужно</li>
+              <li data-i18n="compare.new.2">ИИ-модели и цифровые аватары</li>
+              <li data-i18n="compare.new.3">Первые варианты через 48 часов</li>
+              <li data-i18n="compare.new.4">Правка — это часы, а не новая съёмка</li>
+              <li data-i18n="compare.new.5">Десятки вариантов для тестов рекламы</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow" data-i18n="process.eyebrow">Как работаем</p>
+          <h2 class="h2" data-i18n-html="process.title">От идеи до файлов —<br>4 шага</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <span class="icon-clay step__icon" aria-hidden="true"><img data-icon="brief" src="icons/clay/lynx/brief.png" alt=""></span>
+            <h3 data-i18n="step1.title">Бриф</h3>
+            <p data-i18n="step1.text">15 минут в Telegram или созвон: продукт, аудитория, задача, референсы. Бесплатно.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <span class="icon-clay step__icon" aria-hidden="true"><img data-icon="concept" src="icons/clay/lynx/concept.png" alt=""></span>
+            <h3 data-i18n="step2.title">Концепция</h3>
+            <p data-i18n="step2.text">Показываем 2–3 визуальных направления. Вы выбираете одно — дальше работаем в нём.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <span class="icon-clay step__icon" aria-hidden="true"><img data-icon="generate" src="icons/clay/lynx/generate.png" alt=""></span>
+            <h3 data-i18n="step3.title">Генерация</h3>
+            <p data-i18n="step3.text">Создаём и доводим руками: ретушь, текст, фирменный стиль, монтаж и звук.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <span class="icon-clay step__icon" aria-hidden="true"><img data-icon="deliver" src="icons/clay/lynx/deliver.png" alt=""></span>
+            <h3 data-i18n="step4.title">Сдача</h3>
+            <p data-i18n="step4.text">Готовые файлы во всех нужных форматах. Правки — в рамках пакета, пока не понравится.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__text reveal">
+          <h2 class="contact__title" data-i18n-html="contact.title">Есть задача?<br><span class="grad-text">Остальное<br>сделаем мы.</span></h2>
+          <p class="contact__lead" data-i18n="contact.lead">Расскажите о задаче — в тот же день пришлём идеи и примерную стоимость. Бриф бесплатный.</p>
+          <ul class="contact__links">
+            <li><a data-link="telegram" href="#" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a></li>
+            <li><a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+            <li><a data-link="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></li>
+            <li><a data-link="phone" href="#"><span data-i18n="contact.call">Позвонить</span> <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="leadForm" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="form.name">Как вас зовут</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="field__error" id="f-name-err" hidden data-i18n="form.name.err">Напишите, как к вам обращаться</p>
+          </div>
+          <div class="field">
+            <label for="f-contact" data-i18n="form.contact">Telegram или телефон</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="tel" required>
+            <p class="field__error" id="f-contact-err" hidden data-i18n="form.contact.err">Оставьте контакт, чтобы мы могли ответить</p>
+          </div>
+          <div class="field">
+            <label for="f-service" data-i18n="form.service">Что нужно</label>
+            <select id="f-service" name="service">
+              <option value="consult" data-i18n="form.opt.consult">Пока не знаю — нужна консультация</option>
+              <option value="ads" data-i18n="form.opt.ads">Рекламные креативы</option>
+              <option value="banners" data-i18n="form.opt.banners">Баннеры и кей-визуалы</option>
+              <option value="video" data-i18n="form.opt.video">ИИ-ролики и моушен</option>
+              <option value="avatar" data-i18n="form.opt.avatar">ИИ-аватар</option>
+              <option value="all" data-i18n="form.opt.all">Всё под ключ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg"><span data-i18n="form.msg">О проекте</span> <span class="opt" data-i18n="form.optional">(необязательно)</span></label>
+            <textarea id="f-msg" name="message" rows="3"></textarea>
+          </div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit"><span data-i18n="form.submit">Отправить в Telegram</span> <span aria-hidden="true">↗</span></button>
+          <p class="form__hint" data-i18n="form.hint">Текст заявки скопируется — останется вставить его в открывшийся чат.</p>
+          <p class="form__success" id="formSuccess" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="#top" aria-label="NEXA — наверх" data-i18n-attr="aria-label:logo.top">
+        
+        <img class="logo__img" src="brand/nexa-logo.png" alt="NEXA" width="480" height="136">
+      </a>
+      <nav class="footer__nav" aria-label="Соцсети" data-i18n-attr="aria-label:footer.social">
+        <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a data-link="telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a data-link="phone" href="#" data-i18n="contact.call">Позвонить</a>
+      </nav>
+      <p class="footer__copy">© <span id="year">2026</span> <span data-i18n="footer.copy">NEXA. ИИ-продакшн контента.</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="works.js"></script>
+  <script src="texts.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

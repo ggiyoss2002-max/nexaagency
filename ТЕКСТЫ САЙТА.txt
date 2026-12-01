@@ -1,0 +1,659 @@
+﻿ТЕКСТЫ САЙТА NEXA — русский (ru) и узбекский (uz)
+=====================================================
+
+КАК МЕНЯТЬ
+  1. Найдите нужный текст (Ctrl+F) и поправьте его после «ru:» или «uz:».
+  2. Сохраните файл.
+  3. Дважды кликните update-works.bat — тексты на сайте обновятся.
+     (На локальном просмотре сайта тексты обновляются сами при перезагрузке страницы.)
+
+ПРАВИЛА
+  • Строку в квадратных скобках [ ... ] не трогайте — это «адрес» текста на сайте.
+  • Строки, начинающиеся с #, — подсказки, их можно не читать.
+  • //            — перенос на новую строку (только в заголовках, где это сказано)
+  • *текст*       — выделить лаймовым цветом (в больших заголовках)
+  • **текст**     — жирный
+  • Если удалить строку «uz:», на узбекском покажется русский вариант.
+
+
+######## ВКЛАДКА БРАУЗЕРА И ПОИСК (Google, Яндекс) ########
+
+# название во вкладке браузера
+[meta.title]
+ru: NEXA — ИИ-продакшн рекламы без съёмок
+uz: NEXA — suratga olishsiz AI reklama prodakshni
+
+# описание сайта в поиске
+[meta.desc]
+ru: Рекламные креативы, баннеры, посты, сторис, Reels и ИИ-аватары для брендов — без фотографа, студии и актёров. Первые варианты через 48 часов.
+uz: Brendlar uchun reklama kreativlari, bannerlar, postlar, stories, Reels va AI-avatarlar — fotograf, studiya va aktyorlarsiz. Birinchi variantlar 48 soatda.
+
+
+######## ШАПКА И МЕНЮ ########
+
+# пункт меню «Работы»
+[nav.works]
+ru: Работы
+uz: Ishlar
+
+# пункт меню «Услуги»
+[nav.services]
+ru: Услуги
+uz: Xizmatlar
+
+# пункт меню «Как работаем»
+[nav.process]
+ru: Как работаем
+uz: Qanday ishlaymiz
+
+# главная кнопка (в шапке, первом экране)
+[cta]
+ru: Обсудить проект
+uz: Loyihani muhokama qilish
+
+
+######## ПЕРВЫЙ ЭКРАН ########
+
+# большой заголовок: каждая часть между // — с новой строки, *звёздочки* — лаймовым
+[hero.title]
+ru: Реклама // без // *съёмок*
+uz: Suratga // olishsiz // *reklama*
+
+# наклонная лаймовая лента под заголовком
+[hero.tape]
+ru: Сделано ИИ ✦ Доведено руками ✦ Продаёт
+uz: AI yaratadi ✦ Qo'lda pardozlanadi ✦ Sotadi
+
+# вторая кнопка
+[hero.works]
+ru: Смотреть работы
+uz: Ishlarni ko'rish
+
+# цифра 1
+[hero.stat1.num]
+ru: 48 ч
+uz: 48 soat
+
+# подпись к цифре 1
+[hero.stat1]
+ru: первые варианты
+uz: birinchi variantlar
+
+# подпись к цифре «0»
+[hero.stat2]
+ru: съёмочных дней
+uz: suratga olish kuni
+
+# подпись к цифре «×10»
+[hero.stat3]
+ru: вариантов для A/B-тестов
+uz: A/B-testlar uchun variant
+
+# подсказка внизу справа
+[hero.hint]
+ru: Проведите мышью
+uz: Sichqonchani yurgizing
+
+
+######## ПОРТФОЛИО ########
+
+# маленькая надпись над заголовком
+[works.eyebrow]
+ru: Портфолио
+uz: Portfolio
+
+# заголовок раздела
+[works.title]
+ru: Работы
+uz: Ishlar
+
+# подсказка у каждой ленты
+[rail.drag]
+ru: тяните ← →
+uz: suring ← →
+
+# лента «Креативы» — название
+[cat.creatives.title]
+ru: Креативы
+uz: Kreativlar
+
+# лента «Креативы» — подпись
+[cat.creatives.note]
+ru: Посты и рекламные баннеры
+uz: Postlar va reklama bannerlari
+
+# лента «ИИ-фотосессии» — название
+[cat.ai-photo.title]
+ru: ИИ-фотосессии
+uz: AI-fotosessiyalar
+
+# лента «ИИ-фотосессии» — подпись
+[cat.ai-photo.note]
+ru: Предметная и фуд-съёмка без фотографа
+uz: Fotografsiz predmet va taom suratlari
+
+# лента «ИИ-ролики» — название
+[cat.ai-video.title]
+ru: ИИ-ролики
+uz: AI-roliklar
+
+# лента «ИИ-ролики» — подпись
+[cat.ai-video.note]
+ru: Видео, созданные нейросетями
+uz: Neyrotarmoqlar yaratgan videolar
+
+# лента «Моушн» — название
+[cat.motion.title]
+ru: Моушн-ролики
+uz: Moushn-roliklar
+
+# лента «Моушн» — подпись
+[cat.motion.note]
+ru: Анимация, Reels и рекламные видео
+uz: Animatsiya, Reels va reklama videolari
+
+# лента «YouTube» — название
+[cat.youtube.title]
+ru: YouTube-превью
+uz: YouTube-prevyular
+
+# лента «YouTube» — подпись
+[cat.youtube.note]
+ru: Обложки, на которые кликают
+uz: Bosishga undaydigan muqovalar
+
+# лента «Баннеры» — название
+[cat.web.title]
+ru: Баннеры для сайтов
+uz: Saytlar uchun bannerlar
+
+# лента «Баннеры» — подпись
+[cat.web.note]
+ru: Слайдеры и промо для сайтов и приложений
+uz: Saytlar va ilovalar uchun slayderlar va promo
+
+# лента «Брендинг» — название
+[cat.branding.title]
+ru: Брендинг
+uz: Brending
+
+# лента «Брендинг» — подпись
+[cat.branding.note]
+ru: Логотипы и фирменный стиль
+uz: Logotiplar va firma uslubi
+
+# лента «Печать» (появится, когда будут работы) — название
+[cat.print.title]
+ru: Печатная продукция
+uz: Bosma mahsulotlar
+
+# лента «Печать» — подпись
+[cat.print.note]
+ru: Упаковка, листовки, наружная реклама
+uz: Qadoq, varaqalar, tashqi reklama
+
+
+######## УСЛУГИ ########
+
+# маленькая надпись над заголовком
+[services.eyebrow]
+ru: Услуги
+uz: Xizmatlar
+
+# заголовок раздела (// — новая строка)
+[services.title]
+ru: Весь визуал бренда — // в одном месте
+uz: Brendning butun vizuali — // bir joyda
+
+# ИИ-аватары — плашка
+[svc.avatar.tag]
+ru: Хит · без камеры
+uz: Xit · kamerasiz
+
+# ИИ-аватары — название
+[svc.avatar.title]
+ru: ИИ-аватары
+uz: AI-avatarlar
+
+# ИИ-аватары — описание
+[svc.avatar.text]
+ru: Цифровой ведущий бренда или ваш двойник: говорит любым текстом на нужном языке. Новые видео — без камеры и студии.
+uz: Brendning raqamli boshlovchisi yoki sizning egizagingiz: istalgan matnni kerakli tilda gapiradi. Yangi videolar — kamera va studiyasiz.
+
+# креативы — название
+[svc.ads.title]
+ru: Рекламные креативы
+uz: Reklama kreativlari
+
+# креативы — описание
+[svc.ads.text]
+ru: Статика и видео для таргета в Instagram, Facebook и TikTok. Сразу пачка вариантов для A/B-тестов.
+uz: Instagram, Facebook va TikTok'dagi target reklama uchun statika va video. A/B-testlar uchun birdaniga bir nechta variant.
+
+# баннеры — название
+[svc.banner.title]
+ru: Баннеры и кей-визуалы
+uz: Bannerlar va key-vizuallar
+
+# баннеры — описание
+[svc.banner.text]
+ru: Главная картинка кампании и все адаптации: сайт, наружка, маркетплейсы, приложение.
+uz: Kampaniyaning asosiy rasmi va uning barcha moslashuvlari: sayt, tashqi reklama, marketpleyslar, ilova.
+
+# ролики — название
+[svc.video.title]
+ru: ИИ-ролики и моушен
+uz: AI-roliklar va moushn
+
+# ролики — описание
+[svc.video.text]
+ru: Reels и рекламные видео: ИИ-генерация, анимация продукта, титры, музыка и монтаж под тренды.
+uz: Reels va reklama videolari: AI-generatsiya, mahsulot animatsiyasi, titrlar, musiqa va trendlarga mos montaj.
+
+
+######## СРАВНЕНИЕ «СЪЁМКА — ДОЛГО И ДОРОГО» ########
+
+# маленькая надпись над заголовком
+[compare.eyebrow]
+ru: Зачем это вам
+uz: Bu sizga nima beradi
+
+# заголовок (// — новая строка, *звёздочки* — лаймовым)
+[compare.title]
+ru: Съёмка — это долго и дорого. // *ИИ — нет.*
+uz: Suratga olish — uzoq va qimmat. // *AI — yo'q.*
+
+# левая колонка — заголовок
+[compare.old.title]
+ru: Обычный продакшн
+uz: Oddiy prodakshn
+
+# левая — пункт 1
+[compare.old.1]
+ru: Студия, свет, фотограф, визажист
+uz: Studiya, yorug'lik, fotograf, vizajist
+
+# левая — пункт 2
+[compare.old.2]
+ru: Модели и актёры — кастинг и гонорары
+uz: Modellar va aktyorlar — kasting va gonorarlar
+
+# левая — пункт 3
+[compare.old.3]
+ru: 2–4 недели от брифа до результата
+uz: Brifdan natijagacha 2–4 hafta
+
+# левая — пункт 4
+[compare.old.4]
+ru: Пересъёмка = новый бюджет
+uz: Qayta suratga olish = yangi byudjet
+
+# левая — пункт 5
+[compare.old.5]
+ru: 1–2 образа на всю кампанию
+uz: Butun kampaniya uchun 1–2 obraz
+
+# правая колонка — заголовок
+[compare.new.title]
+ru: С NEXA
+uz: NEXA bilan
+
+# правая — пункт 1
+[compare.new.1]
+ru: Ничего арендовать не нужно
+uz: Hech narsani ijaraga olish shart emas
+
+# правая — пункт 2
+[compare.new.2]
+ru: ИИ-модели и цифровые аватары
+uz: AI-modellar va raqamli avatarlar
+
+# правая — пункт 3
+[compare.new.3]
+ru: Первые варианты через 48 часов
+uz: Birinchi variantlar 48 soatda
+
+# правая — пункт 4
+[compare.new.4]
+ru: Правка — это часы, а не новая съёмка
+uz: Tuzatish — bu soatlar, yangi suratga olish emas
+
+# правая — пункт 5
+[compare.new.5]
+ru: Десятки вариантов для тестов рекламы
+uz: Reklama testlari uchun o'nlab variantlar
+
+
+######## КАК РАБОТАЕМ — 4 ШАГА ########
+
+# маленькая надпись над заголовком
+[process.eyebrow]
+ru: Как работаем
+uz: Qanday ishlaymiz
+
+# заголовок (// — новая строка)
+[process.title]
+ru: От идеи до файлов — // 4 шага
+uz: G'oyadan tayyor fayllargacha — // 4 qadam
+
+# шаг 1 — название
+[step1.title]
+ru: Бриф
+uz: Brif
+
+# шаг 1 — описание
+[step1.text]
+ru: 15 минут в Telegram или созвон: продукт, аудитория, задача, референсы. Бесплатно.
+uz: Telegram'da yoki qo'ng'iroqda 15 daqiqa: mahsulot, auditoriya, vazifa, referenslar. Bepul.
+
+# шаг 2 — название
+[step2.title]
+ru: Концепция
+uz: Konsepsiya
+
+# шаг 2 — описание
+[step2.text]
+ru: Показываем 2–3 визуальных направления. Вы выбираете одно — дальше работаем в нём.
+uz: 2–3 ta vizual yo'nalishni ko'rsatamiz. Siz bittasini tanlaysiz — keyin shu yo'nalishda ishlaymiz.
+
+# шаг 3 — название
+[step3.title]
+ru: Генерация
+uz: Generatsiya
+
+# шаг 3 — описание
+[step3.text]
+ru: Создаём и доводим руками: ретушь, текст, фирменный стиль, монтаж и звук.
+uz: Yaratamiz va qo'lda pardozlaymiz: retush, matn, firma uslubi, montaj va ovoz.
+
+# шаг 4 — название
+[step4.title]
+ru: Сдача
+uz: Topshirish
+
+# шаг 4 — описание
+[step4.text]
+ru: Готовые файлы во всех нужных форматах. Правки — в рамках пакета, пока не понравится.
+uz: Barcha kerakli formatlardagi tayyor fayllar. Tuzatishlar — paket doirasida, sizga yoqquncha.
+
+
+######## ЗАЯВКА ########
+
+# большой заголовок (// — новая строка, *звёздочки* — лаймовым)
+[contact.title]
+ru: Есть задача? // *Остальное // сделаем мы.*
+uz: Vazifa bormi? // *Qolganini // biz qilamiz.*
+
+# текст под заголовком
+[contact.lead]
+ru: Расскажите о задаче — в тот же день пришлём идеи и примерную стоимость. Бриф бесплатный.
+uz: Vazifangiz haqida yozing — shu kunning o'zida g'oyalar va taxminiy narxni yuboramiz. Brif bepul.
+
+# кнопка «Позвонить»
+[contact.call]
+ru: Позвонить
+uz: Qo'ng'iroq qilish
+
+# поле 1 — подпись
+[form.name]
+ru: Как вас зовут
+uz: Ismingiz
+
+# поле 1 — ошибка, если пусто
+[form.name.err]
+ru: Напишите, как к вам обращаться
+uz: Sizga qanday murojaat qilishimizni yozing
+
+# поле 2 — подпись
+[form.contact]
+ru: Telegram или телефон
+uz: Telegram yoki telefon
+
+# поле 2 — ошибка, если пусто
+[form.contact.err]
+ru: Оставьте контакт, чтобы мы могли ответить
+uz: Javob berishimiz uchun kontakt qoldiring
+
+# список — подпись
+[form.service]
+ru: Что нужно
+uz: Nima kerak
+
+# список — вариант 1
+[form.opt.consult]
+ru: Пока не знаю — нужна консультация
+uz: Hali bilmayman — maslahat kerak
+
+# список — вариант 2
+[form.opt.ads]
+ru: Рекламные креативы
+uz: Reklama kreativlari
+
+# список — вариант 3
+[form.opt.banners]
+ru: Баннеры и кей-визуалы
+uz: Bannerlar va key-vizuallar
+
+# список — вариант 4
+[form.opt.video]
+ru: ИИ-ролики и моушен
+uz: AI-roliklar va moushn
+
+# список — вариант 5
+[form.opt.avatar]
+ru: ИИ-аватар
+uz: AI-avatar
+
+# список — вариант 6
+[form.opt.all]
+ru: Всё под ключ
+uz: Hammasi — to'liq xizmat
+
+# поле «О проекте»
+[form.msg]
+ru: О проекте
+uz: Loyiha haqida
+
+# пометка «необязательно»
+[form.optional]
+ru: (необязательно)
+uz: (ixtiyoriy)
+
+# кнопка отправки
+[form.submit]
+ru: Отправить в Telegram
+uz: Telegram'ga yuborish
+
+# мелкий текст под кнопкой
+[form.hint]
+ru: Текст заявки скопируется — останется вставить его в открывшийся чат.
+uz: Ariza matni nusxalanadi — uni ochilgan chatga qo'yish qoladi.
+
+
+######## СООБЩЕНИЕ, КОТОРОЕ ПРИХОДИТ ВАМ В TELEGRAM, И ОТВЕТЫ ПОСЕТИТЕЛЮ ########
+
+# первая строка заявки
+[lead.hello]
+ru: Здравствуйте! Заявка с сайта:
+uz: Assalomu alaykum! Saytdan ariza:
+
+# строка «Имя»
+[lead.name]
+ru: Имя
+uz: Ism
+
+# строка «Контакт»
+[lead.contact]
+ru: Контакт
+uz: Kontakt
+
+# строка «Задача»
+[lead.service]
+ru: Задача
+uz: Vazifa
+
+# строка «О проекте»
+[lead.about]
+ru: О проекте
+uz: Loyiha haqida
+
+# сообщение после отправки (текст скопирован)
+[lead.copied]
+ru: Готово! Текст заявки скопирован — вставьте его в открывшийся чат Telegram.
+uz: Tayyor! Ariza matni nusxalandi — uni ochilgan Telegram chatiga qo'ying.
+
+# сообщение, если скопировать не вышло
+[lead.manual]
+ru: Откройте Telegram и отправьте нам этот текст:
+uz: Telegram'ni oching va bizga ushbu matnni yuboring:
+
+# всплывашка — скопировано
+[toast.copied]
+ru: Заявка скопирована — вставьте её в чат
+uz: Ariza nusxalandi — uni chatga qo'ying
+
+# всплывашка — скопируйте вручную
+[toast.manual]
+ru: Скопируйте текст заявки из формы
+uz: Ariza matnini formadan nusxalang
+
+
+######## ПОДВАЛ ########
+
+# строка после © 2026
+[footer.copy]
+ru: NEXA. ИИ-продакшн контента.
+uz: NEXA. AI kontent prodakshni.
+
+
+######## СЛУЖЕБНОЕ (подсказки для экранного диктора, редко меняются) ########
+
+# ссылка «перейти к содержанию» (видна только с клавиатуры)
+[skip]
+ru: Перейти к содержанию
+uz: Asosiy qismga o'tish
+
+# переключатель языка
+[lang.label]
+ru: Язык
+uz: Til
+
+# флаг России
+[lang.ru]
+ru: Русский
+uz: Русский
+
+# флаг Узбекистана
+[lang.uz]
+ru: O'zbekcha
+uz: O'zbekcha
+
+# логотип в шапке
+[logo.home]
+ru: NEXA — на главную
+uz: NEXA — bosh sahifa
+
+# логотип в подвале
+[logo.top]
+ru: NEXA — наверх
+uz: NEXA — yuqoriga
+
+# меню
+[nav.label]
+ru: Основная навигация
+uz: Asosiy navigatsiya
+
+# кнопка меню — открыть
+[menu.open]
+ru: Открыть меню
+uz: Menyuni ochish
+
+# кнопка меню — закрыть
+[menu.close]
+ru: Закрыть меню
+uz: Menyuni yopish
+
+# лента логотипов клиентов
+[marquee.clients]
+ru: Наши клиенты
+uz: Mijozlarimiz
+
+# лента ниш (если нет логотипов)
+[marquee.niches]
+ru: Ниши, с которыми работаем
+uz: Biz ishlaydigan sohalar
+
+# кнопки категорий портфолио
+[works.tabs]
+ru: Категории работ
+uz: Ish turlari
+
+# ссылки на соцсети в подвале
+[footer.social]
+ru: Соцсети
+uz: Ijtimoiy tarmoqlar
+
+# подсказка, если папки портфолио пустые (**звёздочки** — жирным)
+[works.hint]
+ru: Добавьте свои работы в папку **Assets** — они появятся здесь автоматически. Пока показаны примеры.
+uz: Ishlaringizni **Assets** papkasiga qo'shing — ular bu yerda avtomatik paydo bo'ladi. Hozircha namunalar ko'rsatilmoqda.
+
+# лента-пример (если работ нет) — название
+[cat.examples.title]
+ru: Примеры
+uz: Namunalar
+
+# лента-пример — подпись
+[cat.examples.note]
+ru: Скоро здесь будут новые работы
+uz: Tez orada bu yerda yangi ishlar paydo bo'ladi
+
+# ниша 1
+[niche.1]
+ru: Рестораны и доставка
+uz: Restoranlar va yetkazib berish
+
+# ниша 2
+[niche.2]
+ru: Fashion
+uz: Fashion
+
+# ниша 3
+[niche.3]
+ru: Beauty
+uz: Beauty
+
+# ниша 4
+[niche.4]
+ru: Недвижимость
+uz: Ko'chmas mulk
+
+# ниша 5
+[niche.5]
+ru: Авто
+uz: Avto
+
+# ниша 6
+[niche.6]
+ru: E-commerce
+uz: E-commerce
+
+# ниша 7
+[niche.7]
+ru: Эксперты и курсы
+uz: Ekspertlar va kurslar
+
+# ниша 8
+[niche.8]
+ru: Кофейни
+uz: Qahvaxonalar
+
+# ниша 9
+[niche.9]
+ru: Клиники
+uz: Klinikalar
+
+# ниша 10
+[niche.10]
+ru: Маркетплейсы
+uz: Marketpleyslar

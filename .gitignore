@@ -1,0 +1,12 @@
+# Raw source videos (Assets/<category>/Original/). GitHub rejects files over 100 MB and some of
+# these are 100–400 MB. The site uses the light copies in the Compressed folders, which ARE committed.
+# Keep the originals on your computer (or in cloud storage) — update-works.bat makes copies from them.
+Assets/**/Original/
+
+# Temporary files made while converting media
+~*
+*.tmp.*
+
+# Windows system files
+Thumbs.db
+desktop.ini
