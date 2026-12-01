@@ -233,8 +233,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 .hero__title .line { display: block; }
+.hero__title .line.grad-text { width: max-content; max-width: none; }  /* gradient must cover the whole word, even past the column */
 
 .tape {
+  width: max-content; max-width: calc(100vw - 2 * var(--s-4));  /* one line when the screen allows */
   display: inline-block;
   margin: var(--s-5) 0 var(--s-5) -8px;
   padding: 12px 22px;
@@ -899,6 +901,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Вертикальные экраны (телефон, iPad стоя): кристалл сверху целиком и ярко, текст под ним ---------- */
 @media (orientation: portrait) and (max-width: 1100px) {
   .hero { align-items: flex-start; min-height: 0; padding-top: calc(var(--header-h) + min(46vh, 92vw)); }
-  .hero__scene { bottom: auto; height: calc(var(--header-h) + min(50vh, 98vw)); }
-  .hero__scene::after { background: linear-gradient(180deg, transparent 0%, transparent 72%, var(--bg) 100%); }
+  /* низ кристалла плавно растворяется в фоне страницы — без резкой границы под заголовком */
+  .hero__scene {
+    bottom: auto; height: calc(var(--header-h) + min(54vh, 104vw));
+    background: transparent;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, .5) 78%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, .5) 78%, transparent 100%);
+  }
+  .hero__scene::after { background: linear-gradient(180deg, rgba(8, 8, 10, .45) 0%, transparent 16%); }   /* шапка читается поверх кристалла */
+  .hero__bg::after { display: none; }   /* сетка под заголовком на телефоне лишняя */
 }

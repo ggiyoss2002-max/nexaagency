@@ -41,10 +41,6 @@ uz: Ishlar
 ru: Услуги
 uz: Xizmatlar
 
-# пункт меню «Как работаем»
-[nav.process]
-ru: Как работаем
-uz: Qanday ishlaymiz
 
 # главная кнопка (в шапке, первом экране)
 [cta]
@@ -57,12 +53,12 @@ uz: Loyihani muhokama qilish
 # большой заголовок: каждая часть между // — с новой строки, *звёздочки* — лаймовым
 [hero.title]
 ru: Реклама // без // *съёмок*
-uz: Suratga // olishsiz // *reklama*
+uz: Jaydari // *reklama*
 
 # наклонная лаймовая лента под заголовком
 [hero.tape]
 ru: Сделано ИИ ✦ Доведено руками ✦ Продаёт
-uz: AI yaratadi ✦ Qo'lda pardozlanadi ✦ Sotadi
+uz: AI yaratadi ✦ biz yaxshilaymiz ✦ mijozlar olishadi
 
 # вторая кнопка
 [hero.works]
@@ -251,132 +247,6 @@ ru: Reels и рекламные видео: ИИ-генерация, анима�
 uz: Reels va reklama videolari: AI-generatsiya, mahsulot animatsiyasi, titrlar, musiqa va trendlarga mos montaj.
 
 
-######## СРАВНЕНИЕ «СЪЁМКА — ДОЛГО И ДОРОГО» ########
-
-# маленькая надпись над заголовком
-[compare.eyebrow]
-ru: Зачем это вам
-uz: Bu sizga nima beradi
-
-# заголовок (// — новая строка, *звёздочки* — лаймовым)
-[compare.title]
-ru: Съёмка — это долго и дорого. // *ИИ — нет.*
-uz: Suratga olish — uzoq va qimmat. // *AI — yo'q.*
-
-# левая колонка — заголовок
-[compare.old.title]
-ru: Обычный продакшн
-uz: Oddiy prodakshn
-
-# левая — пункт 1
-[compare.old.1]
-ru: Студия, свет, фотограф, визажист
-uz: Studiya, yorug'lik, fotograf, vizajist
-
-# левая — пункт 2
-[compare.old.2]
-ru: Модели и актёры — кастинг и гонорары
-uz: Modellar va aktyorlar — kasting va gonorarlar
-
-# левая — пункт 3
-[compare.old.3]
-ru: 2–4 недели от брифа до результата
-uz: Brifdan natijagacha 2–4 hafta
-
-# левая — пункт 4
-[compare.old.4]
-ru: Пересъёмка = новый бюджет
-uz: Qayta suratga olish = yangi byudjet
-
-# левая — пункт 5
-[compare.old.5]
-ru: 1–2 образа на всю кампанию
-uz: Butun kampaniya uchun 1–2 obraz
-
-# правая колонка — заголовок
-[compare.new.title]
-ru: С NEXA
-uz: NEXA bilan
-
-# правая — пункт 1
-[compare.new.1]
-ru: Ничего арендовать не нужно
-uz: Hech narsani ijaraga olish shart emas
-
-# правая — пункт 2
-[compare.new.2]
-ru: ИИ-модели и цифровые аватары
-uz: AI-modellar va raqamli avatarlar
-
-# правая — пункт 3
-[compare.new.3]
-ru: Первые варианты через 48 часов
-uz: Birinchi variantlar 48 soatda
-
-# правая — пункт 4
-[compare.new.4]
-ru: Правка — это часы, а не новая съёмка
-uz: Tuzatish — bu soatlar, yangi suratga olish emas
-
-# правая — пункт 5
-[compare.new.5]
-ru: Десятки вариантов для тестов рекламы
-uz: Reklama testlari uchun o'nlab variantlar
-
-
-######## КАК РАБОТАЕМ — 4 ШАГА ########
-
-# маленькая надпись над заголовком
-[process.eyebrow]
-ru: Как работаем
-uz: Qanday ishlaymiz
-
-# заголовок (// — новая строка)
-[process.title]
-ru: От идеи до файлов — // 4 шага
-uz: G'oyadan tayyor fayllargacha — // 4 qadam
-
-# шаг 1 — название
-[step1.title]
-ru: Бриф
-uz: Brif
-
-# шаг 1 — описание
-[step1.text]
-ru: 15 минут в Telegram или созвон: продукт, аудитория, задача, референсы. Бесплатно.
-uz: Telegram'da yoki qo'ng'iroqda 15 daqiqa: mahsulot, auditoriya, vazifa, referenslar. Bepul.
-
-# шаг 2 — название
-[step2.title]
-ru: Концепция
-uz: Konsepsiya
-
-# шаг 2 — описание
-[step2.text]
-ru: Показываем 2–3 визуальных направления. Вы выбираете одно — дальше работаем в нём.
-uz: 2–3 ta vizual yo'nalishni ko'rsatamiz. Siz bittasini tanlaysiz — keyin shu yo'nalishda ishlaymiz.
-
-# шаг 3 — название
-[step3.title]
-ru: Генерация
-uz: Generatsiya
-
-# шаг 3 — описание
-[step3.text]
-ru: Создаём и доводим руками: ретушь, текст, фирменный стиль, монтаж и звук.
-uz: Yaratamiz va qo'lda pardozlaymiz: retush, matn, firma uslubi, montaj va ovoz.
-
-# шаг 4 — название
-[step4.title]
-ru: Сдача
-uz: Topshirish
-
-# шаг 4 — описание
-[step4.text]
-ru: Готовые файлы во всех нужных форматах. Правки — в рамках пакета, пока не понравится.
-uz: Barcha kerakli formatlardagi tayyor fayllar. Tuzatishlar — paket doirasida, sizga yoqquncha.
-
-
 ######## ЗАЯВКА ########
 
 # большой заголовок (// — новая строка, *звёздочки* — лаймовым)
@@ -389,10 +259,6 @@ uz: Vazifa bormi? // *Qolganini // biz qilamiz.*
 ru: Расскажите о задаче — в тот же день пришлём идеи и примерную стоимость. Бриф бесплатный.
 uz: Vazifangiz haqida yozing — shu kunning o'zida g'oyalar va taxminiy narxni yuboramiz. Brif bepul.
 
-# кнопка «Позвонить»
-[contact.call]
-ru: Позвонить
-uz: Qo'ng'iroq qilish
 
 # поле 1 — подпись
 [form.name]
@@ -414,50 +280,14 @@ uz: Telegram yoki telefon
 ru: Оставьте контакт, чтобы мы могли ответить
 uz: Javob berishimiz uchun kontakt qoldiring
 
-# список — подпись
-[form.service]
-ru: Что нужно
-uz: Nima kerak
 
-# список — вариант 1
-[form.opt.consult]
-ru: Пока не знаю — нужна консультация
-uz: Hali bilmayman — maslahat kerak
 
-# список — вариант 2
-[form.opt.ads]
-ru: Рекламные креативы
-uz: Reklama kreativlari
 
-# список — вариант 3
-[form.opt.banners]
-ru: Баннеры и кей-визуалы
-uz: Bannerlar va key-vizuallar
 
-# список — вариант 4
-[form.opt.video]
-ru: ИИ-ролики и моушен
-uz: AI-roliklar va moushn
 
-# список — вариант 5
-[form.opt.avatar]
-ru: ИИ-аватар
-uz: AI-avatar
 
-# список — вариант 6
-[form.opt.all]
-ru: Всё под ключ
-uz: Hammasi — to'liq xizmat
 
-# поле «О проекте»
-[form.msg]
-ru: О проекте
-uz: Loyiha haqida
 
-# пометка «необязательно»
-[form.optional]
-ru: (необязательно)
-uz: (ixtiyoriy)
 
 # кнопка отправки
 [form.submit]
@@ -466,8 +296,8 @@ uz: Telegram'ga yuborish
 
 # мелкий текст под кнопкой
 [form.hint]
-ru: Текст заявки скопируется — останется вставить его в открывшийся чат.
-uz: Ariza matni nusxalanadi — uni ochilgan chatga qo'yish qoladi.
+ru: Откроется Telegram с готовой заявкой — останется нажать «Отправить».
+uz: Telegram tayyor ariza bilan ochiladi — faqat «Yuborish»ni bosing.
 
 
 ######## СООБЩЕНИЕ, КОТОРОЕ ПРИХОДИТ ВАМ В TELEGRAM, И ОТВЕТЫ ПОСЕТИТЕЛЮ ########
@@ -487,35 +317,27 @@ uz: Ism
 ru: Контакт
 uz: Kontakt
 
-# строка «Задача»
-[lead.service]
-ru: Задача
-uz: Vazifa
 
-# строка «О проекте»
-[lead.about]
-ru: О проекте
-uz: Loyiha haqida
 
 # сообщение после отправки (текст скопирован)
 [lead.copied]
-ru: Готово! Текст заявки скопирован — вставьте его в открывшийся чат Telegram.
-uz: Tayyor! Ariza matni nusxalandi — uni ochilgan Telegram chatiga qo'ying.
+ru: Готово! Открылся Telegram с вашей заявкой — нажмите «Отправить». Текст также скопирован.
+uz: Tayyor! Telegram arizangiz bilan ochildi — «Yuborish»ni bosing. Matn nusxalandi ham.
 
 # сообщение, если скопировать не вышло
 [lead.manual]
-ru: Откройте Telegram и отправьте нам этот текст:
-uz: Telegram'ni oching va bizga ushbu matnni yuboring:
+ru: Если Telegram не открылся, отправьте этот текст в Telegram @GiyasovGiyas:
+uz: Agar Telegram ochilmasa, ushbu matnni Telegram'da @GiyasovGiyas ga yuboring:
 
 # всплывашка — скопировано
 [toast.copied]
-ru: Заявка скопирована — вставьте её в чат
-uz: Ariza nusxalandi — uni chatga qo'ying
+ru: Заявка готова — нажмите «Отправить» в Telegram
+uz: Ariza tayyor — Telegram'da «Yuborish»ni bosing
 
 # всплывашка — скопируйте вручную
 [toast.manual]
-ru: Скопируйте текст заявки из формы
-uz: Ariza matnini formadan nusxalang
+ru: Отправьте заявку в Telegram @GiyasovGiyas
+uz: Arizani Telegram'da @GiyasovGiyas ga yuboring
 
 
 ######## ПОДВАЛ ########

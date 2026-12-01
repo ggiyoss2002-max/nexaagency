@@ -2,10 +2,7 @@
    НАСТРОЙКИ — впишите свои контакты здесь (одно место на весь сайт)
    ========================================================= */
 const CONTACTS = {
-  telegram: "your_username",      // без @
-  instagram: "your_username",     // без @
-  whatsapp: "998900000000",       // только цифры, с кодом страны
-  phone: "+998900000000",
+  telegram: "GiyasovGiyas",       // ваш Telegram без @ — сюда приходят заявки с сайта
 };
 
 /* Категории портфолио: имя папки в Assets → как показывать на сайте.
@@ -30,9 +27,6 @@ const RAIL_SPEED = 38;                     // скорость лент, px в �
 /* ---------- Ссылки на контакты ---------- */
 const LINKS = {
   telegram: `https://t.me/${CONTACTS.telegram}`,
-  instagram: `https://instagram.com/${CONTACTS.instagram}`,
-  whatsapp: `https://wa.me/${CONTACTS.whatsapp}`,
-  phone: `tel:${CONTACTS.phone}`,
 };
 document.querySelectorAll("[data-link]").forEach((a) => {
   const href = LINKS[a.dataset.link];
@@ -469,15 +463,6 @@ document.querySelectorAll(".service").forEach((card) => {
   });
 });
 
-/* ---------- Кнопки тарифов подставляют пакет в форму ---------- */
-const serviceSelect = document.getElementById("f-service");
-document.querySelectorAll("[data-plan]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const opt = [...serviceSelect.options].find((o) => o.text.includes(btn.dataset.plan));
-    if (opt) serviceSelect.value = opt.value;
-  });
-});
-
 /* ---------- Форма заявки ---------- */
 const toastEl = document.getElementById("toast");
 let toastTimer;
@@ -524,8 +509,6 @@ form.addEventListener("submit", async (e) => {
     t("lead.hello"),
     `${t("lead.name")}: ${d.get("name").trim()}`,
     `${t("lead.contact")}: ${d.get("contact").trim()}`,
-    `${t("lead.service")}: ${serviceSelect.selectedOptions[0]?.text ?? d.get("service")}`,
-    d.get("message").trim() ? `${t("lead.about")}: ${d.get("message").trim()}` : "",
   ].filter(Boolean).join("\n");
 
   let copied = false;
@@ -534,7 +517,8 @@ form.addEventListener("submit", async (e) => {
     copied = true;
   } catch { /* буфер недоступен — покажем текст ниже */ }
 
-  window.open(LINKS.telegram, "_blank", "noopener");
+  // открываем ваш чат в Telegram с уже вписанной заявкой — посетителю остаётся нажать «Отправить»
+  window.open(`${LINKS.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 
   success.hidden = false;
   success.textContent = copied ? t("lead.copied") : `${t("lead.manual")}\n${text}`;
