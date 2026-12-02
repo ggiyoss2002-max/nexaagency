@@ -88,6 +88,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
+  padding-right: .12em; margin-right: -.12em;  /* room for letters that stick out (К, Х, А) */
 }
 
 .eyebrow {
@@ -233,7 +234,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 .hero__title .line { display: block; }
-.hero__title .line.grad-text { width: max-content; max-width: none; }  /* gradient must cover the whole word, even past the column */
+.hero__title .line.grad-text {   /* gradient must cover the whole word: past the column, Ё dots, Д/Щ tails */
+  width: max-content; max-width: none;
+  padding: .2em .12em .14em 0; margin: -.02em -.12em -.14em 0;  /* +.18em gap so Ё dots clear the line above */
+}
 
 .tape {
   width: max-content; max-width: calc(100vw - 2 * var(--s-4));  /* one line when the screen allows */
