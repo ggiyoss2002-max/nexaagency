@@ -5,6 +5,7 @@
 #   [key]            address of the text on the site (do not change)
 #   ru: text         Russian text
 #   uz: text         Uzbek text
+#   en: text         English text
 #   # ...            comment
 # Inside texts:  //  new line,  *text*  lime accent,  **text**  bold  (only in the big titles)
 param([switch]$Quiet)
@@ -36,7 +37,7 @@ function Js([string]$s) {
   return '"' + $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", "").Replace("`n", '\n').Replace("`t", " ") + '"'
 }
 
-$data = @{ ru = [ordered]@{}; uz = [ordered]@{} }
+$data = @{ en = [ordered]@{}; ru = [ordered]@{}; uz = [ordered]@{} }
 $key = $null; $problems = @()
 $n = 0
 foreach ($line in [IO.File]::ReadAllLines($src, [Text.Encoding]::UTF8)) {
@@ -44,7 +45,7 @@ foreach ($line in [IO.File]::ReadAllLines($src, [Text.Encoding]::UTF8)) {
   $l = $line.Trim()
   if ($l -eq "" -or $l.StartsWith("#")) { continue }
   if ($l -match '^\[([\w.\-]+)\]$') { $key = $matches[1]; continue }
-  if ($l -match '^(ru|uz)\s*:\s?(.*)$') {
+  if ($l -match '^(en|ru|uz)\s*:\s?(.*)$') {
     if (-not $key) { $problems += "line ${n}: text without [key] above it"; continue }
     $lang = $matches[1]; $val = $matches[2].Trim()
     if ($val -eq "") { continue }
@@ -59,7 +60,7 @@ foreach ($line in [IO.File]::ReadAllLines($src, [Text.Encoding]::UTF8)) {
 $sb = New-Object Text.StringBuilder
 [void]$sb.Append("/* Generated from the texts file by tools/update-texts.ps1 - edit the texts file, not this one. */`n")
 [void]$sb.Append("window.I18N = {`n")
-foreach ($lang in @("ru", "uz")) {
+foreach ($lang in @("en", "ru", "uz")) {
   [void]$sb.Append("  ${lang}: {`n")
   foreach ($k in $data[$lang].Keys) { [void]$sb.Append("    " + (Js $k) + ": " + (Js $data[$lang][$k]) + ",`n") }
   [void]$sb.Append("  },`n")
@@ -68,6 +69,6 @@ foreach ($lang in @("ru", "uz")) {
 [IO.File]::WriteAllText($out, $sb.ToString(), (New-Object Text.UTF8Encoding $false))
 
 if (-not $Quiet) {
-  Write-Host "texts.js updated: ru $($data.ru.Count) texts, uz $($data.uz.Count) texts"
+  Write-Host "texts.js updated: en $($data.en.Count), ru $($data.ru.Count) texts, uz $($data.uz.Count) texts"
   foreach ($p in $problems) { Write-Host "  check $p" }
 }

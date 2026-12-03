@@ -2,7 +2,10 @@
    НАСТРОЙКИ — впишите свои контакты здесь (одно место на весь сайт)
    ========================================================= */
 const CONTACTS = {
-  telegram: "GiyasovGiyas",       // ваш Telegram без @ — сюда приходят заявки с сайта
+  telegram: "GiyasovGiyas",            // Telegram без @ — сюда приходят заявки на русском и узбекском
+  email: "ggiyoss2002@gmail.com",       // почта — сюда приходят заявки с английской версии
+  phone: "+998936543000",               // телефон (кнопка «позвонить» в контактах)
+  instagram: "nexa_uzbekistan",         // Instagram без @
 };
 
 /* Категории портфолио: имя папки в Assets → как показывать на сайте.
@@ -27,10 +30,19 @@ const RAIL_SPEED = 38;                     // скорость лент, px в �
 /* ---------- Ссылки на контакты ---------- */
 const LINKS = {
   telegram: `https://t.me/${CONTACTS.telegram}`,
+  email: `mailto:${CONTACTS.email}`,
+  phone: `tel:${CONTACTS.phone.replace(/[^\d+]/g, "")}`,
+  instagram: `https://www.instagram.com/${CONTACTS.instagram}/`,
 };
 document.querySelectorAll("[data-link]").forEach((a) => {
   const href = LINKS[a.dataset.link];
   if (href) a.href = href;
+});
+// видимый текст телефона и почты берётся из CONTACTS выше: +998936543000 → +998 93 654 30 00
+const prettyPhone = (p) => p.replace(/^\+?(998)(\d{2})(\d{3})(\d{2})(\d{2})$/, "+$1 $2 $3 $4 $5");
+document.querySelectorAll("[data-contact]").forEach((el) => {
+  const v = CONTACTS[el.dataset.contact];
+  if (v) el.textContent = el.dataset.contact === "phone" ? prettyPhone(v) : v;
 });
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -517,8 +529,14 @@ form.addEventListener("submit", async (e) => {
     copied = true;
   } catch { /* буфер недоступен — покажем текст ниже */ }
 
-  // открываем ваш чат в Telegram с уже вписанной заявкой — посетителю остаётся нажать «Отправить»
-  window.open(`${LINKS.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  if (LANG === "en") {
+    // английская версия: открываем почту посетителя с готовым письмом на ваш адрес
+    const subject = `${t("lead.subject")}: ${d.get("name").trim()}`;
+    location.href = `${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  } else {
+    // русский и узбекский: открываем ваш чат в Telegram с уже вписанной заявкой — посетителю остаётся нажать «Отправить»
+    window.open(`${LINKS.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
 
   success.hidden = false;
   success.textContent = copied ? t("lead.copied") : `${t("lead.manual")}\n${text}`;
@@ -602,7 +620,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 })();
 
 /* ---------- Языки: русский / узбекский ----------
-   Тексты — в i18n.js. Выбор языка запоминается; ссылка с ?lang=uz сразу открывает узбекский. */
+   Тексты — в i18n.js. Выбор языка запоминается; ссылка с ?lang=en / ru / uz сразу открывает нужный язык. */
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 applyLang(LANG);
 

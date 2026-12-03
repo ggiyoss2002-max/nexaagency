@@ -34,7 +34,7 @@
       </nav>
 
       <div class="lang" role="group" aria-label="Язык" data-i18n-attr="aria-label:lang.label">
-        <button type="button" data-lang="ru" aria-label="Русский" title="Русский" data-i18n-attr="aria-label:lang.ru; title:lang.ru"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg></button><button type="button" data-lang="uz" aria-label="O'zbekcha" title="O'zbekcha" data-i18n-attr="aria-label:lang.uz; title:lang.uz"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1eb53a"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#0099b5"/><rect y="6.4" width="30" height=".55" fill="#ce1126"/><rect y="12.95" width="30" height=".55" fill="#ce1126"/><circle cx="5" cy="3.35" r="2.3" fill="#fff"/><circle cx="5.9" cy="3.35" r="2.05" fill="#0099b5"/><g fill="#fff"><circle cx="11.9" cy="1.6" r=".42"/><circle cx="13.6" cy="1.6" r=".42"/><circle cx="15.3" cy="1.6" r=".42"/><circle cx="10.2" cy="3.3" r=".42"/><circle cx="11.9" cy="3.3" r=".42"/><circle cx="13.6" cy="3.3" r=".42"/><circle cx="15.3" cy="3.3" r=".42"/><circle cx="8.5" cy="5" r=".42"/><circle cx="10.2" cy="5" r=".42"/><circle cx="11.9" cy="5" r=".42"/><circle cx="13.6" cy="5" r=".42"/><circle cx="15.3" cy="5" r=".42"/></g></svg></button>
+        <button type="button" data-lang="en" aria-label="English" title="English" data-i18n-attr="aria-label:lang.en; title:lang.en"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="uk-flag-clip"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#uk-flag-clip)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg></button><button type="button" data-lang="ru" aria-label="Русский" title="Русский" data-i18n-attr="aria-label:lang.ru; title:lang.ru"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg></button><button type="button" data-lang="uz" aria-label="O'zbekcha" title="O'zbekcha" data-i18n-attr="aria-label:lang.uz; title:lang.uz"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1eb53a"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#0099b5"/><rect y="6.4" width="30" height=".55" fill="#ce1126"/><rect y="12.95" width="30" height=".55" fill="#ce1126"/><circle cx="5" cy="3.35" r="2.3" fill="#fff"/><circle cx="5.9" cy="3.35" r="2.05" fill="#0099b5"/><g fill="#fff"><circle cx="11.9" cy="1.6" r=".42"/><circle cx="13.6" cy="1.6" r=".42"/><circle cx="15.3" cy="1.6" r=".42"/><circle cx="10.2" cy="3.3" r=".42"/><circle cx="11.9" cy="3.3" r=".42"/><circle cx="13.6" cy="3.3" r=".42"/><circle cx="15.3" cy="3.3" r=".42"/><circle cx="8.5" cy="5" r=".42"/><circle cx="10.2" cy="5" r=".42"/><circle cx="11.9" cy="5" r=".42"/><circle cx="13.6" cy="5" r=".42"/><circle cx="15.3" cy="5" r=".42"/></g></svg></button>
       </div>
 
       <a class="btn btn--primary btn--sm header__cta" href="#contact"><span data-i18n="cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
@@ -158,6 +158,11 @@
         <div class="contact__text reveal">
           <h2 class="contact__title" data-i18n-html="contact.title">Есть задача?<br><span class="grad-text">Остальное<br>сделаем мы.</span></h2>
           <p class="contact__lead" data-i18n="contact.lead">Расскажите о задаче — в тот же день пришлём идеи и примерную стоимость. Бриф бесплатный.</p>
+          <ul class="contact__links">
+            <li><a data-link="phone" href="#" data-contact="phone">+998 93 654 30 00</a></li>
+            <li><a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+            <li class="only-en"><a data-link="email" href="#" data-contact="email">ggiyoss2002@gmail.com</a></li>
+          </ul>
         </div>
 
         <form class="form reveal" id="leadForm" novalidate>
@@ -188,6 +193,7 @@
       </a>
       <nav class="footer__nav" aria-label="Соцсети" data-i18n-attr="aria-label:footer.social">
         <a data-link="telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram</a>
       </nav>
       <p class="footer__copy">© <span id="year">2026</span> <span data-i18n="footer.copy">NEXA. ИИ-продакшн контента.</span></p>
     </div>
