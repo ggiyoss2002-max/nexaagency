@@ -6,7 +6,7 @@ window.I18N = {
     "nav.works": "Work",
     "nav.services": "Services",
     "cta": "Discuss a project",
-    "hero.title": "<span class=\"line\">No set.</span><span class=\"line\">No crew.</span><span class=\"line grad-text\">Just ads.</span>",
+    "hero.title": "<span class=\"line\">No set.</span><span class=\"line\">No crew.</span><span class=\"line grad-text\">Just ads</span>",
     "hero.tape": "Made by AI ✦ Polished by hand ✦ Sells",
     "hero.works": "See our work",
     "hero.stat1.num": "48 h",

@@ -57,7 +57,7 @@ uz: Loyihani muhokama qilish
 
 # большой заголовок: каждая часть между // — с новой строки, *звёздочки* — лаймовым
 [hero.title]
-en: No set. // No crew. // *Just ads.*
+en: No set. // No crew. // *Just ads*
 ru: Реклама // без // *съёмок*
 uz: Jaydari // *reklama*
 
