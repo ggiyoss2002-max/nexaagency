@@ -678,8 +678,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .contact__links a:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .contact__links { list-style: none; padding: 0; }
-html:not([lang="en"]) .only-en { display: none; }
-.form__gmail { display: flex; width: fit-content; margin-top: var(--s-3); }   /* fallback button: open Gmail with the request */   /* email shown only on the English version */
+.contact__links a.contact__icon { width: 44px; padding: 0; justify-content: center; }   /* Telegram / Instagram — icon only */
+.contact__icon svg { width: 20px; height: 20px; }
+html:not([lang="en"]) .only-en { display: none; }    /* email shown only on the English version */
+html[lang="en"] .not-en { display: none; }           /* phone hidden on the English version */
+.contact__links .only-en { order: -1; }              /* on English the email comes first */
+.form__gmail { display: flex; width: fit-content; margin-top: var(--s-3); }   /* fallback button: open Gmail with the request */
 
 .form {
   display: grid; gap: var(--s-4);
