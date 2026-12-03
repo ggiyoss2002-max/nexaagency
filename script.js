@@ -3,7 +3,7 @@
    ========================================================= */
 const CONTACTS = {
   telegram: "GiyasovGiyas",            // Telegram без @ — сюда приходят заявки на русском и узбекском
-  email: "ggiyoss2002@gmail.com",       // почта — сюда приходят заявки с английской версии
+  email: "ggiyoss2002@gmail.com",       // почта — сюда сами приходят заявки с английской версии (через FormSubmit)
   phone: "+998936543000",               // телефон (кнопка «позвонить» в контактах)
   instagram: "nexa_uzbekistan",         // Instagram без @
 };
@@ -523,24 +523,62 @@ form.addEventListener("submit", async (e) => {
     `${t("lead.contact")}: ${d.get("contact").trim()}`,
   ].filter(Boolean).join("\n");
 
+  const name = d.get("name").trim();
+  const contact = d.get("contact").trim();
+  const showResult = (msg, extra) => {
+    success.hidden = false;
+    success.style.whiteSpace = "pre-line";
+    success.textContent = msg;
+    if (extra) success.append(extra);
+  };
+
+  if (LANG === "en") {
+    // английская версия: заявка сама уходит вам на почту (сервис FormSubmit), посетителю ничего открывать не нужно
+    const btn = form.querySelector('[type="submit"]');
+    const label = btn.querySelector("[data-i18n]");
+    const subject = `${t("lead.subject")}: ${name}`;
+    btn.disabled = true;
+    label.textContent = t("form.sending");
+    let sent = false;
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACTS.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ Name: name, Contact: contact, _subject: subject, _template: "table", _captcha: "false" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      sent = res.ok && String(data.success) === "true";
+      if (!sent) console.warn("FormSubmit:", data.message || res.status);
+    } catch (err) { console.warn("FormSubmit:", err); }
+    btn.disabled = false;
+    label.textContent = t("form.submit");
+
+    if (sent) {
+      form.reset();
+      showResult(t("lead.sent"));
+      toast(t("toast.sent"));
+    } else {
+      // не получилось — даём кнопку, которая открывает Gmail с готовым письмом
+      const gmail = document.createElement("a");
+      gmail.className = "btn btn--ghost form__gmail";
+      gmail.target = "_blank"; gmail.rel = "noopener";
+      gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACTS.email)}` +
+        `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      gmail.textContent = t("form.gmail");
+      showResult(t("lead.failed"), gmail);
+      toast(t("toast.manual"));
+    }
+    return;
+  }
+
+  // русский и узбекский: открываем ваш чат в Telegram с уже вписанной заявкой — посетителю остаётся нажать «Отправить»
   let copied = false;
   try {
     await navigator.clipboard.writeText(text);
     copied = true;
   } catch { /* буфер недоступен — покажем текст ниже */ }
-
-  if (LANG === "en") {
-    // английская версия: открываем почту посетителя с готовым письмом на ваш адрес
-    const subject = `${t("lead.subject")}: ${d.get("name").trim()}`;
-    location.href = `${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  } else {
-    // русский и узбекский: открываем ваш чат в Telegram с уже вписанной заявкой — посетителю остаётся нажать «Отправить»
-    window.open(`${LINKS.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  }
-
-  success.hidden = false;
-  success.textContent = copied ? t("lead.copied") : `${t("lead.manual")}\n${text}`;
-  success.style.whiteSpace = "pre-line";
+  window.open(`${LINKS.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  showResult(copied ? t("lead.copied") : `${t("lead.manual")}\n${text}`);
   toast(t(copied ? "toast.copied" : "toast.manual"));
 });
 

@@ -678,7 +678,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .contact__links a:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .contact__links { list-style: none; padding: 0; }
-html:not([lang="en"]) .only-en { display: none; }   /* email shown only on the English version */
+html:not([lang="en"]) .only-en { display: none; }
+.form__gmail { display: flex; width: fit-content; margin-top: var(--s-3); }   /* fallback button: open Gmail with the request */   /* email shown only on the English version */
 
 .form {
   display: grid; gap: var(--s-4);

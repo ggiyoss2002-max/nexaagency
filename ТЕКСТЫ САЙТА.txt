@@ -340,13 +340,13 @@ uz: Javob berishimiz uchun kontakt qoldiring
 
 # кнопка отправки
 [form.submit]
-en: Send by email
+en: Send request
 ru: Отправить в Telegram
 uz: Telegram'ga yuborish
 
 # мелкий текст под кнопкой
 [form.hint]
-en: Your email app will open with the request ready — just hit “Send”.
+en: Your request comes straight to our inbox — we reply within a day.
 ru: Откроется Telegram с готовой заявкой — останется нажать «Отправить».
 uz: Telegram tayyor ariza bilan ochiladi — faqat «Yuborish»ni bosing.
 
@@ -399,9 +399,40 @@ uz: Ariza tayyor — Telegram'da «Yuborish»ni bosing
 
 # всплывашка — скопируйте вручную
 [toast.manual]
-en: Send your request to ggiyoss2002@gmail.com
+en: Couldn't send — open Gmail to send your request
 ru: Отправьте заявку в Telegram @GiyasovGiyas
 uz: Arizani Telegram'da @GiyasovGiyas ga yuboring
+
+
+# английская версия: надпись на кнопке, пока заявка отправляется
+[form.sending]
+en: Sending…
+ru: Отправляем…
+uz: Yuborilmoqda…
+
+# английская версия: заявка ушла на почту
+[lead.sent]
+en: Thank you! Your request has been sent — we'll get back to you soon.
+ru: Спасибо! Заявка отправлена — скоро свяжемся.
+uz: Rahmat! Ariza yuborildi — tez orada bog'lanamiz.
+
+# английская версия: всплывашка — заявка ушла
+[toast.sent]
+en: Request sent ✓
+ru: Заявка отправлена ✓
+uz: Ariza yuborildi ✓
+
+# английская версия: если отправить не вышло
+[lead.failed]
+en: We couldn't send it automatically. Open Gmail — your request is already written, just hit “Send”.
+ru: Не получилось отправить автоматически. Откройте Gmail — заявка уже вписана, останется нажать «Отправить».
+uz: Avtomatik yuborib bo'lmadi. Gmail'ni oching — ariza tayyor, faqat «Yuborish»ni bosing.
+
+# английская версия: кнопка «открыть Gmail»
+[form.gmail]
+en: Open Gmail ↗
+ru: Открыть Gmail ↗
+uz: Gmail'ni ochish ↗
 
 
 ######## ПОДВАЛ ########
