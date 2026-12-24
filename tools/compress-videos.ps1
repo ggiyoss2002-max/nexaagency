@@ -1,7 +1,8 @@
 # Makes light web copies of heavy media for the site (needs ffmpeg) and keeps them in sync.
 #  - Videos: drop them anywhere in Assets (into a category folder, its Original\ subfolder, or a
 #    subfolder like "Главный экран\Ролик"). The script writes <that folder>\Compressed\<name>.mp4
-#    (720p H.264, ~1-8 MB) and <name>.poster.jpg. For Original\ the copy goes next to it, into
+#    (720p H.264, no sound), <name>.m.mp4 (480p, for phones)
+#    and <name>.poster.jpg. For Original\ the copy goes next to it, into
 #    <category>\Compressed\. The site shows only the light copy.
 #  - Big pictures (over 700 KB or wider/taller than 2000 px) get Compressed\<file name>.webp.
 #  - Client logos become white logos without background: Клиенты\Compressed\<file name>.png.
@@ -46,18 +47,31 @@ foreach ($src in $sources) {
   $base   = [IO.Path]::GetFileNameWithoutExtension($src.Name)
   $out    = Join-Path $catDir ($base + ".mp4")
   $poster = Join-Path $catDir ($base + ".poster.jpg")
-  if (Is-Fresh $src $out) { continue }
+  $mobile = Join-Path $catDir ($base + ".m.mp4")   # lighter copy for phones
+  if ((Is-Fresh $src $out) -and (Test-Path -LiteralPath $mobile)) { continue }
 
   Write-Host "[video $i/$($sources.Count)] $($src.Name)"
-  $tmp = Join-Path $catDir ("~" + $base + ".tmp.mp4")
+  # On the site videos always play muted, so the copies have no sound track (lighter files).
+  $tmp  = Join-Path $catDir ("~" + $base + ".tmp.mp4")
+  $tmpM = Join-Path $catDir ("~" + $base + ".m.tmp.mp4")
   & $ffmpeg -hide_banner -loglevel error -y -i $src.FullName `
     -vf "scale='if(gt(iw,ih),min(1280,iw),min(720,iw))':-2,fps=30" `
-    -c:v libx264 -preset medium -crf 26 -profile:v high -pix_fmt yuv420p `
-    -c:a aac -b:a 96k -ac 2 -movflags +faststart $tmp
-  if ($LASTEXITCODE -eq 0) {
+    -c:v libx264 -preset slow -crf 28 -profile:v high -pix_fmt yuv420p `
+    -an -movflags +faststart $tmp
+  $ok = $LASTEXITCODE -eq 0
+  if ($ok) {
+    & $ffmpeg -hide_banner -loglevel error -y -i $src.FullName `
+      -vf "scale='if(gt(iw,ih),min(854,iw),min(480,iw))':-2,fps=30" `
+      -c:v libx264 -preset slow -crf 29 -profile:v high -pix_fmt yuv420p `
+      -an -movflags +faststart $tmpM
+    $ok = $LASTEXITCODE -eq 0
+  }
+  if ($ok) {
     Move-Item -LiteralPath $tmp -Destination $out -Force
+    Move-Item -LiteralPath $tmpM -Destination $mobile -Force
     & $ffmpeg -hide_banner -loglevel error -y -ss 1 -i $out -frames:v 1 -vf "scale=540:-2" -q:v 4 $poster
   } else {
+    Remove-Item -LiteralPath $tmpM -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue
     Write-Host "  failed: $($src.Name)"
   }
@@ -204,6 +218,7 @@ foreach ($cdir in (Get-ChildItem -LiteralPath $assets -Directory -Recurse | Wher
   foreach ($c in (Get-ChildItem -LiteralPath $cdir.FullName -File)) {
     $n = $c.Name; $gone = $false
     if ($n -match '(?i)^(.+)\.poster\.jpg$')        { $gone = $videoBases -notcontains $matches[1].ToLower() }
+    elseif ($n -match '(?i)^(.+)\.m\.mp4$')         { $gone = $videoBases -notcontains $matches[1].ToLower() }
     elseif ($n -match '(?i)^(.+)\.mp4$')            { $gone = $videoBases -notcontains $matches[1].ToLower() }
     elseif ($n -match '(?i)^(.+\.\w+)\.(webp|png)$') { $gone = -not (Test-Path -LiteralPath (Join-Path $parent $matches[1])) }
     if ($gone) { Write-Host "[removed copy] $($c.FullName.Substring($assets.Length + 1))"; Remove-Item -LiteralPath $c.FullName }

@@ -40,6 +40,7 @@ if (Test-Path $assets) {
         $media -contains $_.Extension.ToLower() -and
         -not $_.Name.StartsWith(".") -and -not $_.Name.StartsWith("~") -and
         -not $_.Name.ToLower().EndsWith(".poster.jpg") -and
+        -not $_.Name.ToLower().EndsWith(".m.mp4") -and
         -not ($_.FullName.Substring($dir.FullName.Length) -match '(?i)[\\/]original[\\/]') -and
         -not (Has-Copy $_)
       } |

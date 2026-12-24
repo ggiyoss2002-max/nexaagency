@@ -29,7 +29,7 @@
 
       <nav class="nav" id="nav" aria-label="Основная навигация" data-i18n-attr="aria-label:nav.label">
         <a href="#works" data-i18n="nav.works">Работы</a>
-        <a href="#services" data-i18n="nav.services">Услуги</a>
+        <!-- <a href="#services" data-i18n="nav.services">Услуги</a> -->
         <a class="btn btn--primary nav__cta-mobile" href="#contact" data-i18n="cta">Обсудить проект</a>
       </nav>
 
@@ -46,35 +46,21 @@
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <!-- Кристалл, который «заряжается» лаймом, когда ведёшь мышью вправо.
-           Кадры берутся из Assets/Главный экран/Frames (их делает update-works.bat из видео в этой папке). -->
-      <div class="hero__scene" aria-hidden="true"><canvas id="heroScene"></canvas></div>
-      <p class="hero__hint" aria-hidden="true"><span data-i18n="hero.hint">Проведите мышью</span> <i>→</i></p>
-      <div class="container hero__inner">
-        <div class="hero__text">
-
-          <h1 class="hero__title reveal" data-i18n-html="hero.title">
-            <span class="line">Реклама</span>
-            <span class="line">без</span>
-            <span class="line grad-text">съёмок</span>
-          </h1>
-
-          <div class="tape reveal" aria-hidden="true"><span data-i18n="hero.tape">Сделано ИИ ✦ Доведено руками ✦ Продаёт</span></div>
-
-          <div class="hero__actions reveal">
-            <a class="btn btn--primary btn--lg" href="#contact"><span data-i18n="cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost btn--lg" href="#works" data-i18n="hero.works">Смотреть работы</a>
-          </div>
-
-          <ul class="hero__stats reveal">
-            <li><b data-i18n="hero.stat1.num">48 ч</b><span data-i18n="hero.stat1">первые варианты</span></li>
-            <li><b>0</b><span data-i18n="hero.stat2">съёмочных дней</span></li>
-            <li><b>×10</b><span data-i18n="hero.stat3">вариантов для A/B-тестов</span></li>
-          </ul>
-        </div>
+    <!-- ============ HERO: 3D-карусель работ ============
+         Веер карточек: центральная крупно, по две с каждой стороны уходят назад.
+         Листается сама, свайпом и клавишами ← →. Ролик играет только у центральной карточки.
+         Какие работы в карусели — список CAROUSEL в начале script.js. -->
+    <section class="c3d" id="top" aria-roledescription="carousel" aria-label="Избранные работы" data-i18n-attr="aria-label:wheel.label">
+      <div class="c3d__glow" aria-hidden="true"></div>
+      <h1 class="hero__title c3d__h1" data-i18n-html="hero.title">
+        <span class="line">Реклама</span>
+        <span class="line">без</span>
+        <span class="line grad-text">съёмок</span>
+      </h1>
+      <div class="c3d__deck" id="c3dDeck"></div>
+      <div class="hero__actions c3d__actions">
+        <a class="btn btn--primary btn--lg" href="#contact"><span data-i18n="cta">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost btn--lg" href="#works" data-i18n="hero.works">Смотреть работы</a>
       </div>
     </section>
 
@@ -113,7 +99,8 @@
 
 
     <!-- ============ SERVICES ============ -->
-    <section class="section" id="services">
+    <!-- Блок «Услуги» скрыт до переделки лендинга: чтобы вернуть, уберите hidden и верните пункт меню «Услуги» в шапке -->
+    <section class="section" id="services" hidden>
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>

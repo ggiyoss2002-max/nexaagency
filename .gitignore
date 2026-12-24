@@ -11,3 +11,7 @@ Assets/**/Original/
 Thumbs.db
 desktop.ini
 Portfolio/
+
+# Helper tools folders (not part of the site)
+.agents/
+.wrangler/

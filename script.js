@@ -20,6 +20,24 @@ const CATEGORIES = [
   { folder: "Брендинг",          id: "branding",  title: "Брендинг",           note: "Логотипы и фирменный стиль",              type: "logo",  icon: "branding" },
   { folder: "Печатная Продукция", id: "print",     title: "Печатная продукция", note: "Упаковка, листовки, наружная реклама", icon: "print" },
 ];
+/* 3D-карусель на первом экране: какие работы в ней и в каком порядке.
+   file — путь к работе (как в works.js), title — подпись на карточке (можно не писать),
+   cat — id ленты из CATEGORIES: по ней подпись-плашка и куда ведёт клик по центральной карточке.
+   Работа, которой больше нет на сайте, пропускается сама. Ролик играет только у центральной. */
+const CAROUSEL = [
+  { file: "Assets/ИИ ролики/Compressed/00 Kia Sportage GTA.mp4", title: "Kia Sportage", cat: "ai-video" },
+  { file: "Assets/Креативы/Product creative 1.jpg", title: "Cheers", cat: "creatives" },
+  { file: "Assets/ИИ ролики/Compressed/newww.mp4", title: "Hochland", cat: "ai-video" },
+  { file: "Assets/ИИ ролики/Compressed/hf_20260930_200625_bf77a3c0-aadb-48ab-8ee8-55b71e86103d.mp4", cat: "ai-video" },
+  { file: "Assets/ИИ ролики/Compressed/01 Kia New Year.mp4", title: "Kia New Year", cat: "ai-video" },
+  { file: "Assets/ИИ ролики/Compressed/111.mp4", cat: "ai-video" },
+  { file: "Assets/ИИ ролики/Compressed/5555.mp4", cat: "ai-video" },
+  { file: "Assets/ИИ Фотосессии/Compressed/magnific__using-img1-as-the-exact-dish-reshoot-this-country-__48878.png.webp", cat: "ai-photo" },
+  { file: "Assets/Креативы/Compressed/3.png.webp", title: "BYD", cat: "creatives" },
+  { file: "Assets/ИИ ролики/Compressed/IMG_6841.mp4", cat: "ai-video" },
+  { file: "Assets/ИИ ролики/Compressed/IMG_4317.mp4", cat: "ai-video" },
+];
+const CAROUSEL_INTERVAL = 5000;             // автопрокрутка, мс
 const CLIENTS_FOLDER = "Клиенты";          // логотипы клиентов → бегущая строка
 
 /* Анимация первого экрана: видео из папки Assets/Главный экран, нарезанное на кадры (Frames) */
@@ -123,14 +141,37 @@ groups.forEach((g) => {
   if (!known) railDefs.push({ folder: g.folder, id: `cat-${railDefs.length}`, title: g.folder, note: "", files: g.files });
 });
 
-/* видео грузятся и играют только когда карточка видна — даже внутри длинной ленты */
+/* видео грузятся и играют только когда карточка видна — даже внутри длинной ленты.
+   Одновременно играют не больше MAX_PLAYING роликов, ближайших к центру экрана: остальные стоят на кадре.
+   На телефоне берётся лёгкая копия <имя>.m.mp4 (её делает update-works.bat); если её нет — обычная. */
+const MAX_PLAYING = 3;
+const PHONE = window.matchMedia("(max-width: 820px)").matches;
+const visibleVideos = new Set();
+function loadVideo(v) {
+  if (v.getAttribute("src") || !v.dataset.src) return;
+  const full = v.dataset.src;
+  if (PHONE && /\.mp4$/i.test(full)) {
+    v.addEventListener("error", () => { if (v.getAttribute("src") !== full) { v.src = full; v.play().catch(() => {}); } }, { once: true });
+    v.src = full.replace(/\.mp4$/i, ".m.mp4");
+  } else v.src = full;
+}
+function updatePlaying() {
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  const ranked = [...visibleVideos].map((v) => {
+    const r = v.getBoundingClientRect();
+    return { v, d: Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) };
+  }).sort((a, b) => a.d - b.d);
+  ranked.forEach(({ v }, k) => {
+    if (k < MAX_PLAYING) { loadVideo(v); if (v.paused) v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  });
+}
 const videoIO = new IntersectionObserver((entries) => {
   entries.forEach(({ target: v, isIntersecting }) => {
-    if (isIntersecting) {
-      if (!v.getAttribute("src") && v.dataset.src) { v.src = v.dataset.src; }
-      v.play().catch(() => {});
-    } else if (!v.paused) v.pause();
+    if (isIntersecting) visibleVideos.add(v);
+    else { visibleVideos.delete(v); if (!v.paused) v.pause(); }
   });
+  updatePlaying();
 }, { threshold: 0.6 });   // играют только видео, которые почти целиком на экране — меньше нагрузка
 
 /* состояние бегущих лент */
@@ -597,7 +638,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const cv = document.getElementById("bgDots");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const heroEl = document.querySelector(".hero");
+  const heroEl = document.querySelector(".hero, .c3d");
   let lastDraw = 0;
   const small = window.matchMedia("(max-width: 700px)").matches;
   const AX = small ? 30 : 40, AY = small ? 44 : 60, SEP = 150;   // точки по ширине / в глубину, шаг
@@ -844,4 +885,199 @@ applyLang(LANG);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
   if (reduceMotion) { target = cur = 0.6; }   // без анимаций — просто красивый кадр
   start();
+})();
+
+
+/* ---------- 3D-карусель работ (первый экран) ----------
+   Карточки стоят веером: у каждой своё место по отступу от центральной (-2…2),
+   дальние скрыты. Движение — CSS-переход с пружинной кривой, без библиотек.
+   Листается сама, свайпом/перетаскиванием, клавишами ← → и нажатием на боковую карточку.
+   Ролик грузится и играет только у центральной карточки и только пока карусель на экране. */
+(() => {
+  const section = document.querySelector(".c3d");
+  const deck = document.getElementById("c3dDeck");
+  if (!section || !deck) return;
+
+  const onSite = new Set(groups.flatMap((g) => g.files));
+  const items = CAROUSEL.filter((w) => onSite.has(w.file));
+  const N = items.length;
+  if (!N) { section.hidden = true; return; }
+
+  const catTitle = (id) => (hasT(`cat.${id}.title`) ? t(`cat.${id}.title`) : (CATEGORIES.find((c) => c.id === id) || {}).title || "");
+
+  // пружина (жёсткость 280, затухание 28) как CSS-кривая linear(); старые браузеры — обычная плавная
+  const SPRING = (() => {
+    if (!CSS.supports("transition-timing-function", "linear(0, 1)")) return { ms: 650, ease: "cubic-bezier(.22,1,.36,1)" };
+    const k = 280, c = 28, z = c / (2 * Math.sqrt(k)), w0 = Math.sqrt(k), wd = w0 * Math.sqrt(1 - z * z);
+    const at = (t) => 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + ((z * w0) / wd) * Math.sin(wd * t));
+    const sec = Math.log(1000) / (z * w0), pts = [];
+    for (let i = 0; i <= 40; i++) pts.push(i === 40 ? "1" : at((i / 40) * sec).toFixed(4));
+    return { ms: Math.round(sec * 1000), ease: `linear(${pts.join(",")})` };
+  })();
+  const MOVE = reduceMotion ? "none" : `transform ${SPRING.ms}ms ${SPRING.ease}, opacity 400ms ease`;
+
+  // карточки
+  const cards = items.map((w, i) => {
+    const el = document.createElement("a");
+    el.className = "c3d__card";
+    el.href = `#${w.cat}`;
+    el.draggable = false;
+    el.innerHTML = `<span class="c3d__face"><img alt="" decoding="async" draggable="false"><span class="c3d__shade"></span>
+      <span class="c3d__meta"><span class="c3d__tag"></span><b class="c3d__name"></b></span></span>`;
+    const isVideo = VIDEO_EXT.test(w.file);
+    const img = el.querySelector("img");
+    img.src = toUrl(isVideo ? w.file.replace(/\.[^.]+$/, ".poster.jpg") : w.file);
+    img.alt = w.title || catTitle(w.cat);
+    const name = el.querySelector(".c3d__name");
+    if (w.title) name.textContent = w.title; else name.remove();
+    let video = null;
+    if (isVideo) {
+    video = document.createElement("video");
+    video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+    video.setAttribute("aria-hidden", "true");
+    video.addEventListener("playing", () => video.classList.add("is-on"));
+    video.addEventListener("error", () => {   // нет лёгкой копии — берём обычную
+      const full = toUrl(w.file);
+      if (video.getAttribute("src") !== full) video.src = full;
+    });
+    img.after(video);
+    }
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (dragged) return;
+      if (i === active) document.getElementById(w.cat)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      else go(i);
+    });
+    deck.append(el);
+    return { el, face: el.querySelector(".c3d__face"), video, w, off: null };
+  });
+
+  const labelTags = () => cards.forEach((c) => {
+    c.el.querySelector(".c3d__tag").textContent = catTitle(c.w.cat);
+    c.el.querySelector("img").alt = c.w.title || catTitle(c.w.cat);
+  });
+
+  let active = 0, spacing = 200, depth = 140, dragX = 0, dragged = false;
+
+  function measure() {
+    const w = cards[0].el.offsetWidth || 240;
+    const phone = innerWidth < 640;
+    spacing = w * (phone ? 0.46 : 0.66);
+    depth = w * 0.42;
+    layout(true);
+  }
+
+  function offsetOf(i) {
+    let d = (i - active) % N;
+    if (d > Math.floor(N / 2)) d -= N;
+    if (d < -Math.floor(N / 2)) d += N;
+    return d;
+  }
+
+  function layout(instant) {
+    cards.forEach((c, i) => {
+      const o = offsetOf(i), a = Math.abs(o), hidden = a > 2;
+      const was = c.off, wasHidden = was === null || Math.abs(was) > 2;
+      const show = Math.max(-3, Math.min(3, o));   // скрытые ждут сразу за краем веера
+      c.el.style.transition = instant || (hidden && wasHidden) ? "none" : MOVE;
+      const x = show * spacing + (o === 0 ? dragX : 0);
+      const scale = o === 0 ? 1 : Math.max(0.7, 1 - a * 0.15);
+      c.el.style.transform = `translateX(${x}px) translateZ(${-Math.min(a, 3) * depth}px) scale(${scale}) rotateY(${show * -22}deg)`;
+      c.el.style.opacity = hidden ? "0" : String(o === 0 ? 1 : Math.max(0.3, 1 - a * 0.35));
+      c.el.style.zIndex = String(30 - Math.min(a, 3) * 10);
+      c.el.style.visibility = hidden ? "hidden" : "visible";
+      c.el.tabIndex = hidden ? -1 : 0;
+      c.el.classList.toggle("is-center", o === 0);
+      c.el.setAttribute("aria-hidden", hidden ? "true" : "false");
+      c.off = o;
+    });
+    syncVideo();
+  }
+
+  // ролик: только центральный, только пока карусель видна и вкладка открыта
+  let inView = true;
+  function syncVideo() {
+    cards.forEach((c, i) => {
+      const v = c.video;
+      if (!v) return;
+      if (i === active && inView && !document.hidden) {
+        if (!v.getAttribute("src")) v.src = toUrl(PHONE ? c.w.file.replace(/\.mp4$/i, ".m.mp4") : c.w.file);
+        if (v.paused) v.play().catch(() => {});
+      } else if (!v.paused) { v.pause(); }
+      if (i !== active) v.classList.remove("is-on");
+    });
+  }
+
+  function go(i) {
+    active = ((i % N) + N) % N;
+    layout(false);
+    restart();
+  }
+  const next = () => go(active + 1);
+  const prev = () => go(active - 1);
+
+  // автопрокрутка каждые CAROUSEL_INTERVAL: стоит только вне экрана, в скрытой вкладке и если просили меньше анимаций
+  const playing = !reduceMotion;
+  let timer = 0;
+  function restart() {
+    clearInterval(timer);
+    if (playing && inView && !document.hidden) timer = setInterval(next, CAROUSEL_INTERVAL);
+  }
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncVideo(); restart(); }, { threshold: 0.25 }).observe(section);
+  document.addEventListener("visibilitychange", () => { syncVideo(); restart(); });
+
+  // клавиши ← →, когда карусель на экране и фокус не в поле ввода
+  addEventListener("keydown", (e) => {
+    if (!inView || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") prev();
+  });
+
+  // свайп / перетаскивание: центральная карточка идёт за пальцем в 0.2 раза, дальше 50 px — листаем
+  let startX = 0, startY = 0, down = false, axis = "";
+  deck.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button) return;
+    down = true; axis = ""; dragged = false; startX = e.clientX; startY = e.clientY;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!axis && Math.hypot(dx, dy) > 6) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (axis !== "x") return;
+    dragged = true;
+    dragX = dx * 0.2;
+    const c = cards[active];
+    c.el.style.transition = "none";
+    c.el.style.transform = `translateX(${dragX}px) scale(1)`;
+  });
+  const up = (e) => {
+    if (!down) return;
+    down = false;
+    const dx = (e.clientX ?? startX) - startX;
+    dragX = 0;
+    if (axis === "x" && dx < -50) next();
+    else if (axis === "x" && dx > 50) prev();
+    else layout(false);
+    setTimeout(() => { dragged = false; }, 0);
+  };
+  addEventListener("pointerup", up);
+  addEventListener("pointercancel", up);
+
+  // лёгкий наклон центральной карточки за мышью
+  deck.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || down) return;
+    const c = cards[active], r = c.el.getBoundingClientRect();
+    const clamp = (v) => Math.max(-10, Math.min(10, v));
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { c.face.style.transform = ""; return; }
+    const rx = clamp(((e.clientY - (r.top + r.height / 2)) / 150) * -10);
+    const ry = clamp(((e.clientX - (r.left + r.width / 2)) / 150) * 10);
+    c.face.style.transform = `scale(1.02) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  deck.addEventListener("pointerleave", () => cards.forEach((c) => { c.face.style.transform = ""; }));
+
+  document.addEventListener("langchange", labelTags);
+  labelTags();
+  addEventListener("resize", measure);
+  measure();
+  restart();
 })();

@@ -103,6 +103,13 @@ en: Move your mouse
 ru: Проведите мышью
 uz: Sichqonchani yurgizing
 
+# карусель на первом экране: название блока для экранного диктора (на экране не видно)
+[wheel.label]
+en: Selected work
+ru: Избранные работы
+uz: Tanlangan ishlar
+
+
 
 ######## ПОРТФОЛИО ########
 
